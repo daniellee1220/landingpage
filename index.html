@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YourBrand AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #070b14;
+  --panel: #101827;
+  --panel-2: #0d1422;
+  --text: #ffffff;
+  --muted: #9ca3af;
+  --line: #223047;
+  --cyan: #5eead4;
+  --blue: #60a5fa;
+  --green: #86efac;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  pointer-events: none;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--cyan);
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 14px;
+}
+
+.nav a:hover {
+  color: white;
+}
+
+.hero {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  padding: 60px 0 90px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: rgba(16, 24, 39, 0.7);
+  color: #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.8);
+  animation: pulse 1.8s infinite;
+}
+
+h1 {
+  font-size: clamp(44px, 7vw, 86px);
+  line-height: 0.98;
+  letter-spacing: -2px;
+  margin: 0 0 24px;
+  animation: fadeUp 0.8s ease 0.08s forwards;
+  opacity: 0;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 0 auto 32px;
+  color: var(--muted);
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.7;
+  animation: fadeUp 0.8s ease 0.16s forwards;
+  opacity: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.24s forwards;
+  opacity: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  color: #03111f;
+}
+
+.btn-secondary {
+  color: white;
+  border: 1px solid var(--line);
+  background: rgba(16, 24, 39, 0.7);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.chat-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chat {
+  position: absolute;
+  width: min(280px, 42vw);
+  padding: 14px 16px;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  background: rgba(16, 24, 39, 0.78);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  color: #dbeafe;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+  animation: float 6s ease-in-out infinite;
+}
+
+.chat strong {
+  display: block;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.chat.one {
+  top: 12%;
+  left: 4%;
+}
+
+.chat.two {
+  right: 6%;
+  top: 18%;
+  animation-delay: 1.2s;
+}
+
+.chat.three {
+  left: 12%;
+  bottom: 14%;
+  animation-delay: 2.1s;
+}
+
+.chat.four {
+  right: 10%;
+  bottom: 12%;
+  animation-delay: 3s;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+
+.section h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+}
+
+.section p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  min-height: 150px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue);
+}
+
+.card .icon {
+  font-size: 24px;
+  margin-bottom: 18px;
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.price-box {
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: linear-gradient(180deg, rgba(94,234,212,0.12), rgba(96,165,250,0.07));
+  border-radius: 8px;
+  padding: 34px;
+}
+
+.price {
+  font-size: clamp(46px, 6vw, 68px);
+  line-height: 1;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.list {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.list div {
+  color: #d1d5db;
+}
+
+.cta {
+  text-align: center;
+  padding: 100px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.cta h2 {
+  font-size: clamp(34px, 5vw, 58px);
+  margin: 0 0 18px;
+}
+
+.cta p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: 0.75s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 10px rgba(134, 239, 172, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(134, 239, 172, 0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@media (max-width: 850px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 70px;
+  }
+
+  .chat {
+    opacity: 0.45;
+    width: 220px;
+  }
+
+  .chat.three,
+  .chat.four {
+    display: none;
+  }
+
+  .grid,
+  .pricing {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    width: min(100% - 28px, 1120px);
+  }
+
+  h1 {
+    letter-spacing: -1px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .chat {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container nav">
+  <div class="logo">YourBrand<span> AI</span></div>
+
+  <nav class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#start">Start</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="chat-scene">
+      <div class="chat one">
+        <strong>Customer</strong>
+        Hi, are you open tonight?
+      </div>
+
+      <div class="chat two">
+        <strong>YourBrand AI</strong>
+        Yes. We are open until 10 PM. Would you like to book a table?
+      </div>
+
+      <div class="chat three">
+        <strong>Customer</strong>
+        Can I see the menu?
+      </div>
+
+      <div class="chat four">
+        <strong>YourBrand AI</strong>
+        Sure. I can send the menu and recommend popular items.
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="badge">
+        <span class="pulse"></span>
+        AI customer replies, active 24/7
+      </div>
+
+      <h1>
+        Your business replies instantly,
+        <span class="gradient">even when you sleep.</span>
+      </h1>
+
+      <p>
+        Turn WhatsApp and website visitors into customers with an AI chatbot that answers questions,
+        takes bookings, collects leads, and speaks in your brand tone.
+      </p>
+
+      <div class="actions">
+        <a href="#start" class="btn btn-primary">Start Free</a>
+        <a href="https://wa.me/6582891939?text=Hi%2C%20I%20am%20interested%20in%20YourBrand%20AI" class="btn btn-secondary">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="section-head">
+      <h2>You are losing customers in the quiet moments</h2>
+      <p>
+        Most people do not wait. If your reply comes late, they move to the next business.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">01</div>
+        <h3>Slow replies</h3>
+        <p>Customers ask a question, wait a few minutes, then disappear.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">02</div>
+        <h3>Missed messages</h3>
+        <p>Leads arrive after hours, during lunch, or while your team is busy.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">03</div>
+        <h3>Repeated questions</h3>
+        <p>Your team answers the same pricing, menu, location, and booking questions daily.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="container section reveal">
+    <div class="section-head">
+      <h2>Let AI handle the first conversation</h2>
+      <p>
+        YourBrand AI gives fast, helpful replies and hands over to you when human attention is needed.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Answer FAQs</h3>
+        <p>Menu, pricing, location, opening hours, services, and policies.</p>
+      </div>
+
+      <div class="card">
+        <h3>Take bookings</h3>
+        <p>Collect names, dates, times, phone numbers, and special requests.</p>
+      </div>
+
+      <div class="card">
+        <h3>Works anywhere</h3>
+        <p>Use it on WhatsApp, your website, or both.</p>
+      </div>
+
+      <div class="card">
+        <h3>Learns your tone</h3>
+        <p>Make replies sound warm, professional, casual, or premium.</p>
+      </div>
+
+      <div class="card">
+        <h3>Human handover</h3>
+        <p>Escalates important, complex, or sensitive conversations to you.</p>
+      </div>
+
+      <div class="card">
+        <h3>Improves over time</h3>
+        <p>Update answers as your business changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="section-head">
+      <h2>Built for local businesses that live in chat</h2>
+      <p>
+        Restaurants, cafes, clinics, salons, property agents, insurance agents,
+        loan advisors, and service teams.
+      </p>
+    </div>
+  </section>
+
+  <section id="pricing" class="container section reveal">
+    <div class="pricing">
+      <div class="section-head">
+        <h2>Simple pricing. Easy to start.</h2>
+        <p>
+          Start small, automate your most common conversations, and upgrade when your message volume grows.
+        </p>
+      </div>
+
+      <div class="price-box">
+        <p>Starter</p>
+        <div class="price">RM9.90</div>
+        <p>per month</p>
+
+        <div class="list">
+          <div>✓ WhatsApp-ready chatbot</div>
+          <div>✓ FAQ and booking flows</div>
+          <div>✓ Brand tone setup</div>
+          <div>✓ Cancel anytime</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="cta reveal">
+    <h2>Start replying faster today</h2>
+    <p>Launch your AI assistant and stop losing customers to slow replies.</p>
+
+    <div class="actions">
+      <a href="https://wa.me/6582891939?text=Hi%2C%20I%20want%20to%20start%20using%20YourBrand%20AI" class="btn btn-primary">
+        Get Started
+      </a>
+
+      <a href="https://wa.me/6582891939?text=Hi%2C%20I%20have%20a%20question%20about%20YourBrand%20AI" class="btn btn-secondary">
+        Ask a Question
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+const revealItems = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+revealItems.forEach((item) => observer.observe(item));
+</script>
+
+</body>
+</html>
